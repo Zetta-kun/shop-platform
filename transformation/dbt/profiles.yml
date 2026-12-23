@@ -1,0 +1,12 @@
+shop:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: none
+      host: localhost
+      port: 8085
+      user: admin
+      catalog: iceberg
+      schema: marts
+      threads: 4

@@ -1,0 +1,17 @@
+[project]
+name = "shop-platform"
+version = "0.1.0"
+description = "AI-Ready Data Platform — Iceberg pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "confluent-kafka>=2.16.2",
+    "dbt-core>=1.12.8",
+    "dbt-trino>=1.12.0",
+    "fastapi>=0.168.4",
+    "python-dotenv>=1.2.4",
+    "trino>=0.341.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.uv]
+package = false
