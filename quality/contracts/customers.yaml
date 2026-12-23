@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: DataContract
+metadata:
+  name: customers
+  version: 1.0.0
+  owner: data-eng
+  description: "Customer reference data"
+
+schema:
+  type: object
+  required:
+    - customer_id
+  properties:
+    customer_id:
+      type: string
+      pattern: "^c-[0-9]{3}$"
+      unique: true
+    email:
+      type: string
+      format: email
+    country:
+      type: string
+      pattern: "^[A-Z]{2}$"

@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: DataContract
+metadata:
+  name: clicks
+  version: 1.0.0
+  owner: data-eng
+  description: "Click stream events"
+
+schema:
+  type: object
+  required:
+    - session_id
+    - user_id
+    - url
+    - action
+    - ts
+  properties:
+    session_id:
+      type: string
+    user_id:
+      type: string
+    url:
+      type: string
+    action:
+      type: string
+      enum: [view, click, add_to_cart, remove_from_cart]
+    ts:
+      type: string
+      format: date-time
