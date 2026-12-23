@@ -1,0 +1,50 @@
+{
+  "run_at": "2026-12-23T18:37:58.003295+00:00",
+  "all_passed": false,
+  "results": [
+    {
+      "contract": "clicks",
+      "skipped": "no table mapping"
+    },
+    {
+      "contract": "customers",
+      "schema": "marts",
+      "table": "mart_customer_ltv",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "contract": "orders",
+      "schema": "db",
+      "table": "orders",
+      "passed": false,
+      "checks": [
+        {
+          "check": "freshness",
+          "passed": false,
+          "detail": "max(ts) age <= 5 min"
+        },
+        {
+          "check": "completeness",
+          "passed": true,
+          "detail": "customer_id non-null ratio 1.0000 >= 0.99"
+        },
+        {
+          "check": "uniqueness",
+          "passed": true,
+          "detail": "order_id unique ratio 1.0000 >= 1.0"
+        },
+        {
+          "check": "range",
+          "passed": true,
+          "detail": "total in [0, 100000], 0 violation(s)"
+        },
+        {
+          "check": "enum",
+          "passed": true,
+          "detail": "status in ['pending', 'paid', 'shipped', 'returned', 'cancelled'], 0 violation(s)"
+        }
+      ]
+    }
+  ]
+}
