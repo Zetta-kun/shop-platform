@@ -4,16 +4,15 @@ metadata:
   name: orders
   version: 1.0.0
   owner: data-eng
-  description: "Order events from Shop Order API"
-
+  description: Order events from Shop Order API
 schema:
   type: object
   required:
-    - order_id
-    - customer_id
-    - total
-    - status
-    - ts
+  - order_id
+  - customer_id
+  - total
+  - status
+  - ts
   properties:
     order_id:
       type: string
@@ -21,18 +20,26 @@ schema:
       unique: true
     customer_id:
       type: string
-      pattern: "^c-[0-9]{3}$"
+      pattern: ^c-[0-9]{3}$
     total:
       type: number
       minimum: 0
       maximum: 100000
     status:
       type: string
-      enum: [pending, paid, shipped, returned, cancelled]
+      enum:
+      - pending
+      - paid
+      - shipped
+      - returned
+      - cancelled
     ts:
       type: string
       format: date-time
-
+    discount_code:
+      type: string
+    promo_id:
+      type: string
 quality:
   freshness:
     field: ts
