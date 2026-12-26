@@ -1641,6 +1641,7 @@ dependencies = [
     { name = "dbt-trino" },
     { name = "fastapi" },
     { name = "python-dotenv" },
+    { name = "pyyaml" },
     { name = "trino" },
     { name = "uvicorn", extra = ["standard"] },
 ]
@@ -1652,6 +1653,7 @@ requires-dist = [
     { name = "dbt-trino", specifier = ">=1.12.0" },
     { name = "fastapi", specifier = ">=0.168.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "trino", specifier = ">=0.341.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.58.0" },
 ]
