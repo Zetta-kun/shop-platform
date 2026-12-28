@@ -37,6 +37,7 @@ services:
   iceberg-rest:
     image: tabulario/iceberg-rest:latest
     container_name: shop-iceberg-rest
+    user: root
     depends_on:
       minio:
         condition: service_healthy
@@ -48,8 +49,11 @@ services:
       CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
       CATALOG_S3_ENDPOINT: http://minio:9000
       CATALOG_S3_PATH__STYLE__ACCESS: "true"
+      CATALOG_URI: jdbc:sqlite:file:/data/iceberg_catalog.db
     ports:
       - "8181:8181"
+    volumes:
+      - iceberg_catalog_data:/data
 
   kafka:
     image: apache/kafka:3.9.0
@@ -130,6 +134,35 @@ services:
       - minio
       - iceberg-rest
 
+  # --- Qdrant (vector DB) ---
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: shop-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --- Ollama (local LLM) ---
+  ollama:
+    image: ollama/ollama:latest
+    container_name: shop-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   # --- Airflow metadata DB ---
   airflow-postgres:
     image: postgres:15
@@ -197,3 +230,6 @@ volumes:
   spark_ivy:
   airflow_pg_data:
   airflow_logs:
+  qdrant_data:
+  ollama_data:
+  iceberg_catalog_data: 
