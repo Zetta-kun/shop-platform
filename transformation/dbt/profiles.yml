@@ -9,4 +9,4 @@ shop:
       user: admin
       catalog: iceberg
       schema: marts
-      threads: 4
+      threads: 1
