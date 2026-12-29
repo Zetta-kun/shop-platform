@@ -36,10 +36,6 @@ schema:
     ts:
       type: string
       format: date-time
-    discount_code:
-      type: string
-    promo_id:
-      type: string
 quality:
   freshness:
     field: ts
