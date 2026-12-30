@@ -27,6 +27,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Compute lowercase repo
+        id: repo
+        run: echo "name=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
       - name: Build API image
         uses: docker/build-push-action@v6
         with:
@@ -34,7 +38,7 @@ jobs:
           file: infrastructure/docker/api.Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
-            ghcr.io/${{ github.repository }}/api:${{ github.sha }}
-            ghcr.io/${{ github.repository }}/api:latest
+            ghcr.io/${{ steps.repo.outputs.name }}/api:${{ github.sha }}
+            ghcr.io/${{ steps.repo.outputs.name }}/api:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
