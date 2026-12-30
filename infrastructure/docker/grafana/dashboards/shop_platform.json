@@ -1,0 +1,192 @@
+{
+  "uid": "shop-platform",
+  "title": "Shop Platform \u2014 Overview",
+  "tags": [
+    "shop",
+    "platform"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Data Freshness (minutes)",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSQL": "SELECT date_diff('minute', max(ts), current_timestamp) FROM iceberg.db.orders"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "m",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 5
+              },
+              {
+                "color": "red",
+                "value": 60
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Orders",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSQL": "SELECT count(*) FROM iceberg.db.orders"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Total Revenue (paid)",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSQL": "SELECT coalesce(sum(total), 0) FROM iceberg.db.orders WHERE status = 'paid'"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Daily Revenue (last 7 days)",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSQL": "SELECT revenue_date, revenue, order_count, unique_customers FROM iceberg.marts.mart_daily_revenue ORDER BY revenue_date DESC LIMIT 7"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Top Customers by LTV",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "trino"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSQL": "SELECT customer_id, lifetime_value, total_orders, segment FROM iceberg.marts.mart_customer_ltv ORDER BY lifetime_value DESC LIMIT 10"
+        }
+      ]
+    }
+  ]
+}
