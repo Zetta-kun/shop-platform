@@ -10,12 +10,9 @@ Usage:
 
 from __future__ import annotations
 
-import json
 import os
-import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-import httpx
 import trino
 
 TRINO_HOST = os.getenv("TRINO_HOST", "localhost")
@@ -172,7 +169,7 @@ def compute_summary(results: dict) -> str:
 
 
 def send_alert(message: str) -> None:
-    ts = datetime.now(timezone.utc).isoformat()
+    ts = datetime.now(UTC).isoformat()
     print(f"\n🚨 ALERT [{ts}]: {message}\n")
 
 

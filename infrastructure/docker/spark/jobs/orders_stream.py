@@ -6,7 +6,6 @@ sys.path.insert(0, "/opt/spark-jobs")
 
 from pyspark.sql.functions import col, from_json, to_timestamp
 from pyspark.sql.types import DoubleType, StringType, StructField, StructType
-
 from spark_session import get_spark
 
 spark = get_spark("orders-stream")

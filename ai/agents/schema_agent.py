@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from confluent_kafka import Consumer, KafkaError, TopicPartition, OFFSET_BEGINNING
+from confluent_kafka import OFFSET_BEGINNING, Consumer, KafkaError, TopicPartition
 
 CONTRACTS_DIR = Path("quality/contracts")
 BOOTSTRAP = "localhost:29092"
@@ -126,9 +126,11 @@ def create_branch_and_commit(contract_name: str, new_columns: list[str]) -> str:
     subprocess.run(
         [
             "git", "commit", "-m",
-            f"feat(schema): add {len(new_columns)} column(s) to {contract_name} contract\n\n"
-            f"Columns: {', '.join(new_columns)}\n"
-            f"Detected by schema evolution agent\n",
+            (
+                f"feat(schema): add {len(new_columns)} column(s) to {contract_name} contract\n\n"
+                f"Columns: {', '.join(new_columns)}\n"
+                f"Detected by schema evolution agent\n"
+            ),
         ],
         check=True,
     )

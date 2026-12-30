@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import trino
@@ -203,7 +203,7 @@ def main() -> int:
     all_passed = all(r.get("passed", True) for r in results)
 
     report = {
-        "run_at": datetime.now(timezone.utc).isoformat(),
+        "run_at": datetime.now(UTC).isoformat(),
         "all_passed": all_passed,
         "results": results,
     }
@@ -211,7 +211,7 @@ def main() -> int:
     if args.output:
         out_dir = Path(args.output)
         out_dir.mkdir(parents=True, exist_ok=True)
-        ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        ts = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
         out_file = out_dir / f"quality_{ts}.json"
         out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
         print(f"\n📄 Report: {out_file}")

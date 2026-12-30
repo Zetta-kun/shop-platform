@@ -87,16 +87,25 @@ def validate_event(contract_name: str, event_json: str) -> int:
         if "enum" in spec and value not in spec["enum"]:
             errors.append(f"{field}: {value!r} not in {spec['enum']}")
 
-        if "pattern" in spec and isinstance(value, str):
-            if not re.match(spec["pattern"], value):
-                errors.append(f"{field}: {value!r} does not match pattern {spec['pattern']!r}")
+        if (
+            "pattern" in spec
+            and isinstance(value, str)
+            and not re.match(spec["pattern"], value)
+        ):
+            errors.append(f"{field}: {value!r} does not match pattern {spec['pattern']!r}")
 
-        if "minimum" in spec and isinstance(value, (int, float)):
-            if value < spec["minimum"]:
-                errors.append(f"{field}: {value} < minimum {spec['minimum']}")
-        if "maximum" in spec and isinstance(value, (int, float)):
-            if value > spec["maximum"]:
-                errors.append(f"{field}: {value} > maximum {spec['maximum']}")
+        if (
+            "minimum" in spec
+            and isinstance(value, (int, float))
+            and value < spec["minimum"]
+        ):
+            errors.append(f"{field}: {value} < minimum {spec['minimum']}")
+        if (
+            "maximum" in spec
+            and isinstance(value, (int, float))
+            and value > spec["maximum"]
+        ):
+            errors.append(f"{field}: {value} > maximum {spec['maximum']}")
 
         if spec.get("format") == "uuid" and isinstance(value, str):
             try:
@@ -106,7 +115,7 @@ def validate_event(contract_name: str, event_json: str) -> int:
 
         if spec.get("format") == "date-time" and isinstance(value, str):
             try:
-                datetime.fromisoformat(value.replace("Z", "+00:00"))
+                datetime.fromisoformat(value)
             except ValueError:
                 errors.append(f"{field}: invalid date-time: {value!r}")
 

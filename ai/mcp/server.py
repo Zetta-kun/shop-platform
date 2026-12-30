@@ -36,7 +36,7 @@ async def _get(path: str, params: dict[str, Any] | None = None) -> str:
             return f"HTTP {e.response.status_code}: {e.response.text}"
         except httpx.ConnectError:
             return f"API unreachable at {API_BASE}. Is FastAPI running? (make api)"
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return f"Error: {e}"
 
 

@@ -58,7 +58,7 @@ async def health() -> dict[str, Any]:
     try:
         _, rows = _query("SELECT 1")
         return {"status": "ok", "trino": "reachable", "result": rows[0][0]}
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         raise HTTPException(status_code=503, detail=f"Trino unreachable: {e}")
 
 
@@ -92,7 +92,7 @@ async def get_daily_revenue(
 
 @app.get("/top-customers/", response_model=list[TopCustomer])
 async def get_top_customers(limit: int = Query(10, ge=1, le=100)) -> list[TopCustomer]:
-    cols, rows = _query(
+    cols, rows = _query(  # noqa: RUF059
         f"SELECT customer_id, lifetime_value, total_orders, segment "
         f"FROM mart_customer_ltv ORDER BY lifetime_value DESC LIMIT {limit}"
     )

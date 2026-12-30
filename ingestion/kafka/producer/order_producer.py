@@ -7,7 +7,7 @@ import json
 import os
 import random
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from confluent_kafka import Producer
 from dotenv import load_dotenv
@@ -26,7 +26,7 @@ def make_event() -> dict:
         "customer_id": random.choice(CUSTOMERS),
         "total": round(random.uniform(10.0, 500.0), 2),
         "status": random.choice(STATUSES),
-        "ts": datetime.now(timezone.utc).isoformat(),
+        "ts": datetime.now(UTC).isoformat(),
     }
 
 
